@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronos | Next-Gen Stopwatch & Time Analyst</title>
+  <meta name="description" content="A futuristic, high-accuracy stopwatch with millisecond precision, keyboard shortcuts, and interactive lap tracking, styled in a sleek dark glassmorphism theme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow particles -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 6V12L16 14" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 2V4" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00f2fe"/>
+              <stop offset="1" stop-color="#4facfe"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>CHRONOS</h1>
+      </div>
+      <p class="tagline">Next-Gen Precision Timing & Lap Analysis</p>
+    </header>
+
+    <section class="glass-card stopwatch-card">
+      <!-- Outer glowing circle ring -->
+      <div class="timer-ring-container">
+        <svg class="timer-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="timer-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe"/>
+              <stop offset="100%" stop-color="#4facfe"/>
+            </linearGradient>
+          </defs>
+          <circle class="timer-track" cx="100" cy="100" r="90" />
+          <circle id="timer-progress" class="timer-progress" cx="100" cy="100" r="90" />
+        </svg>
+        <div class="timer-display-wrapper">
+          <div class="time-display" id="display">
+            <span class="time-part" id="hours">00</span>
+            <span class="time-separator">:</span>
+            <span class="time-part" id="minutes">00</span>
+            <span class="time-separator">:</span>
+            <span class="time-part" id="seconds">00</span>
+            <span class="time-ms-separator">.</span>
+            <span class="time-part ms" id="milliseconds">000</span>
+          </div>
+          <div class="status-indicator" id="status-text">READY</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-start" class="btn btn-primary" title="Shortcut: Spacebar">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>Start</span>
+        </button>
+        <button id="btn-pause" class="btn btn-secondary" title="Shortcut: Spacebar" disabled>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+          <span>Pause</span>
+        </button>
+        <button id="btn-lap" class="btn btn-secondary" title="Shortcut: L" disabled>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z"/>
+          </svg>
+          <span>Lap</span>
+        </button>
+        <button id="btn-reset" class="btn btn-danger" title="Shortcut: R" disabled>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="glass-card laps-card" id="laps-section" style="display: none;">
+      <div class="laps-header">
+        <h2>Lap Records</h2>
+        <span class="laps-counter" id="laps-count">0 Laps</span>
+      </div>
+      <div class="laps-list-wrapper">
+        <table class="laps-table">
+          <thead>
+            <tr>
+              <th class="col-lap">Lap</th>
+              <th class="col-lap-time">Lap Time</th>
+              <th class="col-total-time">Cumulative Time</th>
+            </tr>
+          </thead>
+          <tbody id="laps-list">
+            <!-- Dynamic lap entries inserted here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="shortcuts-legend">
+      <div class="shortcut-item">
+        <kbd class="key-badge">Space</kbd>
+        <span>Start / Pause</span>
+      </div>
+      <div class="shortcut-item">
+        <kbd class="key-badge">L</kbd>
+        <span>Lap Record</span>
+      </div>
+      <div class="shortcut-item">
+        <kbd class="key-badge">R</kbd>
+        <span>Reset Timer</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
